@@ -2,51 +2,66 @@
 
 [한국어](README.md) · **English**
 
-Use an AI agent to create **3D models and animations, visual effects (VFX), and audio** for games. You can start from scratch, edit existing assets, or connect several assets to the same gameplay event.
+Create **3D models and animations, visual effects (VFX), and audio** for games with an AI agent. Start from scratch, edit an existing file, or bring several assets together in one scene.
+
+**Choose a starting point based on what you want to make.** Use [3d-asset-auto][3d] for models and visual effects, or [game-audio-auto][sound] for sound. Connect [AI Account Hub][hub] or [comfy-bridge][bridge] when you need help preparing references, reviewing media, or running models on your GPU server.
 
 [Repositories and skills](#repositories-and-skills) · [Workflow](#workflow) · [Hub and Bridge](#hub-and-bridge) · [Example requests](#example-requests)
 
 ## Repositories and skills
 
-A **skill** gives the agent instructions for choosing tools and checking the result. Choose one of the three production skills below or combine them based on what you want to make.
+A **skill** gives the agent instructions for choosing tools and checking its work. Each row links to the skill guide and the repository that contains it.
 
-| Repository | Skills and deliverables |
+| Production skill | What you can make and what you get |
 | --- | --- |
-| [**3d-asset-auto**][3d]<br>[Quick start][3d-start] | [`3d-assets`][model] creates props and characters, rigs them and animates them as needed. You get a **GLB and editable source files**.<br>[`game-vfx`][vfx] creates effects for your game's renderer. You get the **shaders, particles, playback code** and other resources the effect needs. |
-| [**game-audio-auto**][sound]<br>[Setup][audio-start] | [`game-audio`][audio] creates and edits sound effects, ambience, dialogue and music. You get **WAV and OGG files**, with loop points and cue timing where relevant. |
+| [`3d-assets`][model]<br>[3d-asset-auto][3d] | Create props and characters. Add a skeleton and animate the model if needed. Get a **GLB and editable source files**. |
+| [`game-vfx`][vfx]<br>[3d-asset-auto][3d] | Build spells, trails, and impacts for your game's renderer. Get the **shaders, particles, and playback code** the effect needs. |
+| [`game-audio`][audio]<br>[game-audio-auto][sound] | Create or edit sound effects, ambience, dialogue, and music. Get **WAV and OGG files**, with loop points and cue timing where relevant. |
 
-Connect these **supporting tools** as needed to prepare references, run AI models or review results.
+**Getting started?** Follow the [3D and VFX quick start][3d-start] or [audio setup guide][audio-start] to set up the skill you need. In chat, type `$` before the skill name to call it. Try `$3d-assets help`, `$game-vfx help`, or `$game-audio help`. Asking for help alone won't start production or trigger paid calls.
 
-| Repository | Role |
+| Supporting tool | When to connect it |
 | --- | --- |
-| [**ai-account-hub**][hub]<br>[Quick start][hub-start] | Connects AI accounts and tools. [Hub skills][hub-skills] generate images, video and sound, and analyze recordings and footage. |
-| [**comfy-bridge**][bridge]<br>[Try without a GPU][bridge-test] | A client that sends mesh generation, rigging, segmentation and motion jobs to the [Comfy3D gateway][gateway] on your GPU server and retrieves the results. |
-
-In a chat with the skills installed, try `$3d-assets help`, `$game-vfx help` or `$game-audio help`. Asking for help alone won't start production or trigger paid calls.
+| [**AI Account Hub**][hub]<br>[Quick start][hub-start] | Use your connected accounts to generate images, video, and sound or to analyze recordings and footage. [Explore Hub skills][hub-skills] |
+| [**comfy-bridge**][bridge]<br>[Try without a GPU][bridge-test] | Run mesh generation, rigging, or segmentation jobs on your GPU server. You can also extract motion from video or generate it from text. |
 
 ## Workflow
 
-![An agent picks the 3D, VFX and audio skills needed for the request. AI Account Hub and comfy-bridge provide optional support. The agent reviews the results for file delivery or integration into the game.](assets/workflow.en.svg)
+![The agent picks the skills needed for the request and connects to Hub or Bridge as needed. After review, the agent delivers files or integrates them into the game.](assets/workflow.en.svg)
 
-1. **Define the goal and where the asset will be used.** Describe what players should see or hear and when. For standalone files, specify the format. For game integration, identify the project and the conditions that should trigger playback.
-2. **Start with what you have.** Review existing models, artwork, footage, recordings and project files. Decide what to keep, what to change and what needs to be made from scratch.
-3. **Choose the skills you need.** For a single asset, work directly on that file. When combining assets, agree on scale, attachment points and timing. If the result depends on player actions, let the game decide when to trigger the effects and sounds.
-4. **Review under the intended conditions.** Inspect models and motion from several angles. Watch effects at gameplay scale and speed. Listen to sounds, check loop boundaries and compare audio timing with the picture.
-5. **Deliver files or integrate them into the game.** For standalone assets, include editable sources and playback instructions. For integration, test the result in the target project both when a cue should play and when it should stay off.
+1. **Describe what you want.** Tell the agent what you're making and where it will be used. For standalone files, name the format. For game integration, identify the project and tell the agent when the asset should appear or play.
+2. **Share what you already have.** Provide any models, artwork, footage, or recordings. Point out what to keep and what to change so the agent can fill in what's missing.
+3. **The agent builds the assets.** When combining assets, the agent aligns scale, attachment points, and timing. If an effect and sound should play only on a hit, the agent connects both to the game's hit detection.
+4. **The agent checks the result.** It inspects models and motion from several angles, plays effects at gameplay scale and speed, and listens for audible loop seams and sounds that fall out of sync with the visuals.
+5. **Get the files or see the result in the game.** Standalone delivery includes editable sources and playback information. For integration, the agent tests the target project to check that effects and sounds play only when they should.
 
 ## Hub and Bridge
 
-The dashed lines show optional connections. The agent passes files between tools. You can edit an existing GLB in Blender or trim a WAV without either service.
+The dashed lines in the diagram mark optional connections to **AI Account Hub (Hub)** and **comfy-bridge (Bridge)**. You can edit a GLB in Blender or trim a WAV file without either service.
 
-- **References and review.** Use `hub-imagegen` and `hub-videogen` to create reference material, `hub-audio-understanding` to compare recordings, and `hub-video-understanding` to check motion and audio timing in footage. Hub skills prefer a tool in the current chat when it can handle the request. Say “via Hub MCP” to use your connected Hub accounts.
-- **Sound generation and editing.** Effects, ambience and instrumental music default to `hub-soundgen`. When you ask for a sound effect with your visuals, `game-vfx` can use it directly. For editing and loop checks, `game-audio` imports the resulting WAV. Dialogue and songs with vocals default to ElevenLabs.
-- **Inference on your server.** Through `comfy-bridge`, `3d-assets` can generate a mesh from a reference image or get a first pass at a rig or motion clip, then refine the result in Blender. You supply a compatible Comfy3D gateway, ComfyUI nodes and models. [Local dialogue][speech] requires a Bridge version with the `speech` command and a speech worker.
+### Preparing references and reviewing results
+
+Use `hub-imagegen` and `hub-videogen` for reference images and footage, `hub-audio-understanding` to compare recordings, and `hub-video-understanding` to check motion and audio timing in a video.
+
+If the current chat already has a tool that can handle the request, Hub skills use it first. To use the accounts you've connected to Hub, add **“via Hub MCP”** to your request.
+
+### Creating and editing sound
+
+Effects, ambience, and instrumental music default to `hub-soundgen`. When you ask for a sound effect alongside visuals, `game-vfx` can call it directly. For editing or loop checks, `game-audio` imports the resulting WAV. Dialogue and songs with vocals default to ElevenLabs.
+
+### Running models on your GPU server
+
+`3d-assets` uses Bridge to send jobs to your server. It can turn a reference image into a 3D model or get a first pass at a rig or motion clip, then refine the result in Blender.
+
+Bridge is the client that submits jobs and retrieves the results. You supply a compatible [Comfy3D gateway][gateway], ComfyUI nodes, and models. [Local dialogue][speech] requires a Bridge version with the `speech` command and a speech worker.
 
 ## Example requests
 
-Describe **what you want, what you already have and how to check the result**. Include any constraints, such as upload restrictions or spending limits.
+Mention any upload restrictions or spending limits in your request.
 
 ### Single tasks
+
+To call a specific skill, start your request with `$skill-name`.
 
 | Task | Example request |
 | --- | --- |
@@ -58,17 +73,21 @@ Describe **what you want, what you already have and how to check the result**. I
 
 ### Combined tasks
 
+You can describe a whole scene without naming every skill. The agent picks the skills and coordinates their work.
+
 **Add effects and audio to an existing model**
 
 > Keep this portal model. While it's open, loop a swirl of light and a low hum. If I reopen it before it finishes closing, make sure the hum doesn't overlap itself.
 
-Drive the swirl from `game-vfx` and the loop from `game-audio` with the same portal state. Reopen it mid-transition and check for duplicate effects or overlapping audio.
+- **How it works.** The portal's open or closed state controls both the swirl from `game-vfx` and the loop from `game-audio`.
+- **What to check.** Reopening the portal as it closes should leave one swirl and one hum playing.
 
-**Build a model, animate it and add impact effects**
+**Build a model, animate it, and add impact effects**
 
 > Make a two-handed hammer and an overhead swing. Give the swing a blue trail and a whoosh. Only throw up stone chips and play a heavy thud when the hammer hits the stone floor.
 
-After `3d-assets` prepares the hammer and swing, `game-vfx` traces the hammerhead's path. `game-audio` keeps the whoosh and the thud in separate files. Trigger the chips and thud from the same collision event and check that neither plays on a miss.
+- **How it works.** `3d-assets` makes the hammer and swing, `game-vfx` traces the hammerhead's path, and `game-audio` keeps the whoosh and thud in separate files. The same collision event triggers both the chips and the thud.
+- **What to check.** On a miss, only the trail and whoosh should play.
 
 [3d]: https://github.com/NA-DEGEN-GIRL/3d-asset-auto
 [3d-start]: https://github.com/NA-DEGEN-GIRL/3d-asset-auto/blob/main/QUICKSTART.en.md
