@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" viewBox="0 0 1000 514" width="1000" height="514" role="img" aria-labelledby="title desc">
+  <title id="title">Game asset workflow</title>
+  <desc id="desc">The agent selects the skills for the request. Dashed lines connect optional tools. Models, visual effects and audio are reviewed for delivery or use in a game.</desc>
+  <defs>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="1" fill="#8596bb" opacity=".17"/>
+    </pattern>
+    <linearGradient id="back" x2="0" y2="1">
+      <stop stop-color="#131e33"/>
+      <stop offset="1" stop-color="#0b1221"/>
+    </linearGradient>
+    <linearGradient id="audio" x2="1" y2="0">
+      <stop stop-color="#a993f9"/>
+      <stop offset=".5" stop-color="#ead6ff"/>
+      <stop offset="1" stop-color="#b198ff"/>
+    </linearGradient>
+    <path id="arrow" d="M-6 -7 0 0 6 -7" stroke="#97acc8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <style>
+      text { font-family: "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", Arial, sans-serif; text-anchor: middle; fill: #f2f7ff; font-size: 20px }
+      .name { font-size: 25px; font-weight: 700 }
+      .label { font-size: 22px; font-weight: 650 }
+      .note { fill: #c4d1e7; font-size: 19px }
+      .out { font-size: 19px; font-weight: 600 }
+      .line { fill: none; stroke: #8096b7; stroke-width: 2 }
+    </style>
+  </defs>
+  <rect width="1000" height="514" rx="20" fill="url(#back)"/>
+  <rect width="1000" height="514" rx="20" fill="url(#grid)"/>
+  <g id="connections">
+    <path class="line" stroke-dasharray="5 5" d="M300 72H350 M650 72H700"/>
+    <path class="line" d="M500 117V168 M180 168V155Q180 143 192 143H808Q820 143 820 155V168 M180 380V395Q180 407 192 407H808Q820 407 820 395V380 M500 380V431"/>
+    <use href="#arrow" x="180" y="168"/>
+    <use href="#arrow" x="500" y="168"/>
+    <use href="#arrow" x="820" y="168"/>
+    <use href="#arrow" x="500" y="431"/>
+  </g>
+  <g id="request" transform="translate(500 27)">
+    <rect x="-150" width="300" height="90" rx="16" fill="#263958" stroke="#91b4e1" stroke-width="1.5"/>
+    <text y="38" class="name">Your request</text>
+    <text y="67" class="note">Agent selects skills</text>
+  </g>
+  <g id="hub" transform="translate(165 32)">
+    <rect x="-135" width="270" height="80" rx="14" fill="#162338" stroke="#8096b7" stroke-dasharray="6 5"/>
+    <text y="33" class="label">AI Account Hub</text>
+    <text y="61" class="note">Images · Video · Audio</text>
+  </g>
+  <g id="bridge" transform="translate(835 32)">
+    <rect x="-135" width="270" height="80" rx="14" fill="#162338" stroke="#8096b7" stroke-dasharray="6 5"/>
+    <text y="33" class="label">comfy-bridge</text>
+    <text y="61" class="note">Inference on your server</text>
+  </g>
+  <g id="model" transform="translate(180 174)">
+    <rect x="-150" width="300" height="206" rx="16" fill="#112e35" stroke="#368c88" stroke-width="1.5"/>
+    <g transform="translate(0 45)" stroke-linejoin="round">
+      <path d="M0 -28 27 -14 0 0 -27 -14Z" fill="#b4f9e4"/>
+      <path d="M-27 -14 0 0V30L-27 15Z" fill="#5edac4"/>
+      <path d="M27 -14 0 0V30L27 15Z" fill="#31a99e"/>
+      <path d="M-27 -14 0 0 27 -14M0 0V30" fill="none" stroke="#113842" stroke-width="2.5"/>
+      <path d="M-14 -21 13 -7V22 M14 -21 -13 -7V22 M-27 0 0 15 27 0" stroke="#0b665e" stroke-width="1.4" opacity=".55" fill="none"/>
+    </g>
+    <text y="108" class="name" style="fill:#89f3d8">3d-assets</text>
+    <text y="137" class="note">Models · Rigs · Animation</text>
+    <path d="M-122 155H122" stroke="#305558"/>
+    <text y="186" class="out">GLB + editable source</text>
+  </g>
+  <g id="vfx" transform="translate(500 174)">
+    <rect x="-150" width="300" height="206" rx="16" fill="#32291f" stroke="#a97b43" stroke-width="1.5"/>
+    <g transform="translate(0 46)">
+      <path fill="#ffac46" d="M-2 -30 5 -8 23 -21 12 -3 33 0 12 6 20 21 4 12 -4 30 -9 10 -30 17 -15 1 -30 -9 -10 -8Z"/>
+      <path fill="#fff2b6" d="M-2 -19 3 -3 14 -9 7 1 19 4 3 6 -3 17 -6 5 -18 7 -9 0 -15 -4 -5 -3Z"/>
+      <path fill="#ffd087" d="M-32 -23 -22 -19 -18 -12 -27 -15ZM30 13 36 20 28 19ZM10 -28 17 -31 12 -23ZM-21 21 -15 18 -20 27Z"/>
+    </g>
+    <text y="108" class="name" style="fill:#ffc676">game-vfx</text>
+    <text y="137" class="note">Spells · Trails · Impacts</text>
+    <path d="M-122 155H122" stroke="#604832"/>
+    <text y="186" class="out">Shaders · Particles · Code</text>
+  </g>
+  <g id="sound" transform="translate(820 174)">
+    <rect x="-150" width="300" height="206" rx="16" fill="#29243f" stroke="#836bc8" stroke-width="1.5"/>
+    <path d="M-36 42V50 M-27 34V58 M-18 22V70 M-9 38V54 M0 30V62 M9 18V74 M18 27V65 M27 38V54 M36 42V50" stroke="url(#audio)" stroke-width="5.5" stroke-linecap="round"/>
+    <text y="108" class="name" style="fill:#d3bcff">game-audio</text>
+    <text y="137" class="note">Effects · Dialogue · Music</text>
+    <path d="M-122 155H122" stroke="#52466c"/>
+    <text y="186" class="out">WAV · OGG · Cue timing</text>
+  </g>
+  <g id="delivery" transform="translate(500 438)">
+    <rect x="-280" width="560" height="53" rx="26.5" fill="#1d304a" stroke="#839fbd" stroke-width="1.5"/>
+    <text y="34" class="label">Review  →  Deliver files or integrate into the game</text>
+  </g>
+</svg>
