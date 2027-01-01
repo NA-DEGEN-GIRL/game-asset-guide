@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" viewBox="0 0 1000 514" width="1000" height="514" role="img" aria-labelledby="title desc">
-  <title id="title">게임 에셋 제작 흐름</title>
-  <desc id="desc">요청에 따라 에이전트가 3D, 시각 효과, 오디오 스킬을 선택한다. 점선으로 표시한 Hub와 Bridge는 필요할 때 연결한다. 제작물을 검토해 파일로 전달하거나 게임에 적용한다.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" viewBox="0 0 1000 680" width="1000" height="680" role="img" aria-labelledby="title desc">
+  <title id="title">게임 에셋 제작과 RPG 밸런스 검토</title>
+  <desc id="desc">에셋 제작에는 3D, 시각 효과, 오디오 스킬을 골라 쓰고 필요할 때 점선으로 표시한 Hub와 Bridge를 연결한다. 별도로 game-dev-skills의 rpg-balance-review는 기획안, 코드, 플레이 영상이나 로그를 검토해 판단 근거와 다음 실험을 제시한다.</desc>
   <defs>
     <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
       <circle cx="5" cy="5" r="1" fill="#8596bb" opacity=".17"/>
@@ -24,8 +24,8 @@
       .line { fill: none; stroke: #8096b7; stroke-width: 2 }
     </style>
   </defs>
-  <rect width="1000" height="514" rx="20" fill="url(#back)"/>
-  <rect width="1000" height="514" rx="20" fill="url(#grid)"/>
+  <rect width="1000" height="680" rx="20" fill="url(#back)"/>
+  <rect width="1000" height="680" rx="20" fill="url(#grid)"/>
   <g id="connections">
     <path class="line" stroke-dasharray="5 5" d="M300 72H350 M650 72H700"/>
     <path class="line" d="M500 117V168 M180 168V155Q180 143 192 143H808Q820 143 820 155V168 M180 380V395Q180 407 192 407H808Q820 407 820 395V380 M500 380V431"/>
@@ -36,7 +36,7 @@
   </g>
   <g id="request" transform="translate(500 27)">
     <rect x="-150" width="300" height="90" rx="16" fill="#263958" stroke="#91b4e1" stroke-width="1.5"/>
-    <text y="38" class="name">제작 요청</text>
+    <text y="38" class="name">에셋 제작 요청</text>
     <text y="67" class="note">에이전트가 스킬 선택</text>
   </g>
   <g id="hub" transform="translate(165 32)">
@@ -86,5 +86,30 @@
   <g id="delivery" transform="translate(500 438)">
     <rect x="-280" width="560" height="53" rx="26.5" fill="#1d304a" stroke="#839fbd" stroke-width="1.5"/>
     <text y="34" class="label">결과 검토  →  파일로 전달하거나 게임에 적용</text>
+  </g>
+  <g id="review">
+    <path class="line" d="M30 535H255 M745 535H970" opacity=".65"/>
+    <g transform="translate(500 535)">
+      <rect x="-245" y="-20" width="490" height="40" fill="none"/>
+      <text y="7" class="label" style="fill:#a3d8ff">RPG 밸런스 검토 · game-dev-skills</text>
+    </g>
+    <path class="line" d="M300 608H338 M655 608H693"/>
+    <use href="#arrow" transform="translate(338 608) rotate(-90)"/>
+    <use href="#arrow" transform="translate(693 608) rotate(-90)"/>
+    <g id="inputs" transform="translate(165 563)">
+      <rect x="-135" width="270" height="90" rx="15" fill="#162338" stroke="#7693b8" stroke-width="1.5"/>
+      <text y="37" class="label">검토 자료</text>
+      <text y="66" class="note">기획안 · 코드 · 영상 · 로그</text>
+    </g>
+    <g id="balance" transform="translate(500 563)">
+      <rect x="-155" width="310" height="90" rx="15" fill="#142e48" stroke="#529fd3" stroke-width="1.5"/>
+      <text y="37" class="name" style="fill:#90d8ff">rpg-balance-review</text>
+      <text y="66" class="note">성장 · 전투 난이도 · 보상</text>
+    </g>
+    <g id="findings" transform="translate(835 563)">
+      <rect x="-135" width="270" height="90" rx="15" fill="#1d304a" stroke="#839fbd" stroke-width="1.5"/>
+      <text y="37" class="label">검토 결과</text>
+      <text y="66" class="note">판단 근거와 다음 실험</text>
+    </g>
   </g>
 </svg>
